@@ -272,15 +272,18 @@ These add-ons allow users to install additional PHP versions without downloading
 | PHP 8.2.12 | `php-8.2.12-addon.zip` | PHP 8.2 testing and support |
 | PHP 8.2.31 | `php-8.2.31-addon.zip` | Updated PHP 8.2 testing and support |
 | PHP 8.2.33 | `php-8.2.33-addon.zip` | Updated PHP 8.2 testing and support |
-| PHP 8.2.34 **NEW** | `php-8.2.34-addon.zip` | Current PHP 8.2 testing and support |
+| PHP 8.2.34 | `php-8.2.34-addon.zip` | Updated PHP 8.2 testing and support |
+| PHP 8.2.35 | `php-8.2.35-1-addon.zip` | Current PHP 8.2 testing and support |
 | PHP 8.3.31 | `php-8.3.31-addon.zip` | Updated PHP 8.3 testing and support |
 | PHP 8.3.33 | `php-8.3.33-addon.zip` | Updated PHP 8.3 testing and support |
-| PHP 8.3.35 **NEW** | `php-8.3.35-addon.zip` | Current PHP 8.3 testing and support |
+| PHP 8.3.35 | `php-8.3.35-addon.zip` | Updated PHP 8.3 testing and support |
+| PHP 8.3.36 | `php-8.3.36-1-addon.zip` | Current PHP 8.3 testing and support |
 | PHP 8.4.20 | `php-8.4.20-addon.zip` | PHP 8.4 testing and support |
 | PHP 8.4.22 | `php-8.4.22-addon.zip` | Updated PHP 8.4 testing and support |
 | PHP 8.4.24 | `php-8.4.24-addon.zip` | Updated PHP 8.4 testing and support |
 | PHP 8.4.25 | `php-8.4.25-addon.zip` | Updated PHP 8.4 testing and support |
-| PHP 8.4.26 **NEW** | `php-8.4.26-addon.zip` | Current PHP 8.4 testing and support |
+| PHP 8.4.26 | `php-8.4.26-addon.zip` | Updated PHP 8.4 testing and support |
+| PHP 8.4.27 | `php-8.4.27-1-addon.zip` | Current PHP 8.4 testing and support |
 | PHP 8.5.4 | `php-8.5.4-addon.zip` | PHP 8.5 testing and support |
 | PHP 8.5.5 | `php-8.5.5-addon.zip` | PHP 8.5 testing and support |
 | PHP 8.5.6 | `php-8.5.6-addon.zip` | PHP 8.5 testing and support |
@@ -288,14 +291,15 @@ These add-ons allow users to install additional PHP versions without downloading
 | PHP 8.5.8 | `php-8.5.8-addon.zip` | Bundled-version replacement or testing |
 | PHP 8.5.9 | `php-8.5.9-addon.zip` | Updated PHP 8.5 testing and support |
 | PHP 8.5.10 | `php-8.5.10-addon.zip` | Updated PHP 8.5 testing and support |
-| PHP 8.5.11 **NEW** | `php-8.5.11-addon.zip` | Current PHP 8.5 testing and support |
+| PHP 8.5.11 | `php-8.5.11-addon.zip` | Updated PHP 8.5 testing and support |
+| PHP 8.5.12 | `php-8.5.12-1-addon.zip` | Current PHP 8.5 testing and support |
 
-**New PHP add-ons added September 28, 2026:**
+**New PHP add-ons added October 27, 2026:**
 
-- PHP 8.2.34
-- PHP 8.3.35
-- PHP 8.4.26
-- PHP 8.5.11
+- PHP 8.2.35 (`php-8.2.35-1-addon.zip`)
+- PHP 8.3.36 (`php-8.3.36-1-addon.zip`)
+- PHP 8.4.27 (`php-8.4.27-1-addon.zip`)
+- PHP 8.5.12 (`php-8.5.12-1-addon.zip`)
 
 PHP 8.5.8 is already bundled with the main ZAMPP package.
 
@@ -324,13 +328,13 @@ ZAMPP\php_versions\
 Correct final path example:
 
 ```text
-ZAMPP\php_versions\8.4.24\php.exe
+ZAMPP\php_versions\8.4.27\php.exe
 ```
 
 Incorrect path example:
 
 ```text
-ZAMPP\php_versions\php-8.4.24-addon\8.4.24\php.exe
+ZAMPP\php_versions\php-8.4.27-1-addon\8.4.27\php.exe
 ```
 
 If the extracted path matches the incorrect example, move the version folder so `php.exe` is directly inside:
