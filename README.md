@@ -1,76 +1,35 @@
-# DOWNLOAD ZAMPP 4.0.5 FROM RELEASES
-
-> [!WARNING]
-> **Do not use the repository source files as the installable ZAMPP package.**
->
-> To install ZAMPP, use the **Releases** section shown on the right side of this GitHub repository and download the current packaged release:
->
-> **ZAMPP 4.0.5 Modernized**
->
-> Download the main ZAMPP ZIP from the release assets, extract it into a new clean folder, and run `zampp_control.exe` as Administrator.
->
-> The repository source is intended for project development, review, maintenance, and contributions. It may not contain the generated, compiled, packaged, or sterilized files required for a complete end-user installation.
->
-> **Regular users should install only from official ZAMPP GitHub Release assets.**
-
----
-
- # IMPORTANT PUBLICATION AND PROJECT NOTICE
-
-> [!IMPORTANT]
-> **ZAMPP is an independent software project and distribution. It is not XAMPP, is not an official XAMPP release, and is not affiliated with, endorsed by, sponsored by, or maintained by Apache Friends.**
->
-> ZAMPP is developed, packaged, maintained, and distributed independently under the ZAMPP project name. Any references to XAMPP, Apache Friends, or original upstream component names are provided only where necessary for historical context, compatibility, inherited file naming, or identification of third-party software components.
->
-> Official ZAMPP releases, updates, documentation, support information, and PHP add-ons are provided only through official ZAMPP project channels and designated ZAMPP release pages.
->
-> **Do not represent ZAMPP packages as official XAMPP or Apache Friends releases.**
->
-> Users seeking support for ZAMPP should use ZAMPP support resources. Apache Friends and the XAMPP project are not responsible for ZAMPP builds, modifications, packaging, updates, support, or compatibility.
-
----
-
 # ZAMPP 4.0.5 Modernized
 
-**ZAMPP 4.0.5 Modernized** is a Windows-focused ZAMPP package with a refreshed dashboard, improved first-run setup, safer MariaDB shutdown handling, and PHP version management built into the ZAMPP Control Panel.
+ZAMPP is an independent Windows-focused local web development environment featuring Apache, MariaDB, PHP, phpMyAdmin, a modernized dashboard, and built-in PHP version switching through the ZAMPP Control Panel.
 
-This project keeps the familiar ZAMPP layout while adding modern usability improvements, including a PHP version dropdown, optional PHP add-on support, cleaner release packaging, improved release sterilization, updated dashboard documentation, and a better first-run experience.
+**Current main release:** ZAMPP 4.0.5 Modernized  
+**Bundled PHP:** 8.5.8
 
-> [!IMPORTANT]
-> This is an independent modernized ZAMPP package and is **not** an official Apache Friends release.
-
----
-
-## Focus for This Release
-
-This project focuses on:
-
-- `README.md`
-- Release descriptions
-- Main ZAMPP release ZIP files
-- Optional PHP add-on ZIP files
-- ZAMPP Control Panel source and updates
-- Updated dashboard documentation
-- First-run setup and path portability
-- MariaDB shutdown safety
-- Release cleanup and sterilization
-
-The main repository contains the project files, while regular users should download the ready-to-use ZIP files from **GitHub Releases**.
-
----
-
-## Latest Release
-
-The latest public release is available from the **GitHub Releases** page.
-
-**Current release:** ZAMPP 4.0.5 Modernized with PHP 8.5.8
-
-Download the main ZAMPP ZIP from the release assets, extract it to a clean folder, and run `zampp_control.exe` as Administrator.
+[Download ZAMPP from GitHub Releases](https://github.com/zampp-project/xampp4/releases/tag/4.0.5) | [Official website](https://zampp.org/) | [PHP add-ons](https://zampp.org/php-addons.php) | [Community support](https://community.zampp.org/)
 
 > [!WARNING]
-> Do **not** install over an existing ZAMPP folder.
->
-> Always extract the release into a new, clean directory.
+> Download the packaged ZIP from GitHub Releases, not the repository source archive. Extract it into a new, clean directory and run `zampp_control.exe` as Administrator. Do not install over an existing ZAMPP folder. Repository files are intended for development, review, maintenance, and contributions and may not contain all files needed for installation.
+
+## Official Publication and Project Notice
+
+> [!IMPORTANT]
+> ZAMPP is an independent software project and distribution. It is not XAMPP, is not an official XAMPP release, and is not affiliated with, endorsed by, sponsored by, or maintained by Apache Friends.
+
+ZAMPP is developed, packaged, maintained, and distributed independently. References to upstream projects are for historical context, compatibility, inherited filenames, or component identification. Do not represent ZAMPP packages as official XAMPP or Apache Friends releases.
+
+Use official ZAMPP channels for releases, add-ons, documentation, and support. Apache Friends is not responsible for ZAMPP builds or compatibility. See the [Publication Statement](https://zampp.org/publication_statement.php) and [Legal Notice](https://zampp.org/legal.php).
+
+## PHP Add-on Update — November 25, 2026
+
+Five new Windows x64 Thread Safe packages have been prepared. These are optional add-ons, not a new main ZAMPP release. Windows runtime acceptance testing has not been confirmed; PHP 8.6.0 in particular requires verification of the VS18 runtime and Apache integration before production of a public release asset.
+
+| PHP version | Package | Build |
+|---|---|---|
+| 8.2.36 | `php-8.2.36-addon.zip` | VS16 · x64 TS |
+| 8.3.37 | `php-8.3.37-addon.zip` | VS16 · x64 TS |
+| 8.4.28 | `php-8.4.28-addon.zip` | VS17 · x64 TS |
+| 8.5.13 | `php-8.5.13-addon.zip` | VS17 · x64 TS |
+| 8.6.0 | `php-8.6.0-addon.zip` | VS18 · x64 TS |
 
 ---
 
@@ -109,10 +68,7 @@ This release includes:
 - Corrected MariaDB shutdown error reporting
 - Graceful MariaDB shutdown in standalone mode
 - Removal of forced `mysqld.exe` termination from the normal Stop action
-- Improved preservation of recent MariaDB account changes
-- Improved preservation of MariaDB password changes
-- Improved preservation of MariaDB privilege changes
-- Improved preservation of database and transaction changes
+- Improved preservation of MariaDB account, password, privilege, database, and transaction changes
 - Optional secure MariaDB shutdown credential-file support
 - Added `mysql_shutdown.cnf.example`
 - Added dedicated `zampp_shutdown` account documentation
@@ -259,51 +215,44 @@ After optional PHP add-ons are installed, those versions should appear in the dr
 
 ## Optional PHP Add-ons
 
-Additional PHP versions are available as separate add-on ZIP downloads through GitHub Releases.
+Install additional PHP versions without downloading the full ZAMPP package again. The catalog contains 31 packages, including the five newly prepared builds. Obtain published assets from GitHub Releases. Older versions are retained for local compatibility testing; they should not be treated as security-supported releases.
 
-These add-ons allow users to install additional PHP versions without downloading the full ZAMPP package again.
-
-### Available PHP Add-ons
-
-| PHP Version | Add-on ZIP | Purpose |
+| PHP version | Add-on ZIP | Status / purpose |
 |---|---|---|
-| PHP 7.3.33 | `php-7.3.33-addon.zip` | Legacy project compatibility |
-| PHP 7.4.33 | `php-7.4.33-addon.zip` | Legacy project compatibility |
-| PHP 8.2.12 | `php-8.2.12-addon.zip` | PHP 8.2 testing and support |
-| PHP 8.2.31 | `php-8.2.31-addon.zip` | Updated PHP 8.2 testing and support |
-| PHP 8.2.33 | `php-8.2.33-addon.zip` | Updated PHP 8.2 testing and support |
-| PHP 8.2.34 | `php-8.2.34-addon.zip` | Updated PHP 8.2 testing and support |
-| PHP 8.2.35 | `php-8.2.35-1-addon.zip` | Current PHP 8.2 testing and support |
-| PHP 8.3.31 | `php-8.3.31-addon.zip` | Updated PHP 8.3 testing and support |
-| PHP 8.3.33 | `php-8.3.33-addon.zip` | Updated PHP 8.3 testing and support |
-| PHP 8.3.35 | `php-8.3.35-addon.zip` | Updated PHP 8.3 testing and support |
-| PHP 8.3.36 | `php-8.3.36-1-addon.zip` | Current PHP 8.3 testing and support |
-| PHP 8.4.20 | `php-8.4.20-addon.zip` | PHP 8.4 testing and support |
-| PHP 8.4.22 | `php-8.4.22-addon.zip` | Updated PHP 8.4 testing and support |
-| PHP 8.4.24 | `php-8.4.24-addon.zip` | Updated PHP 8.4 testing and support |
-| PHP 8.4.25 | `php-8.4.25-addon.zip` | Updated PHP 8.4 testing and support |
-| PHP 8.4.26 | `php-8.4.26-addon.zip` | Updated PHP 8.4 testing and support |
-| PHP 8.4.27 | `php-8.4.27-1-addon.zip` | Current PHP 8.4 testing and support |
-| PHP 8.5.4 | `php-8.5.4-addon.zip` | PHP 8.5 testing and support |
-| PHP 8.5.5 | `php-8.5.5-addon.zip` | PHP 8.5 testing and support |
-| PHP 8.5.6 | `php-8.5.6-addon.zip` | PHP 8.5 testing and support |
-| PHP 8.5.7 | `php-8.5.7-addon.zip` | PHP 8.5 testing and support |
-| PHP 8.5.8 | `php-8.5.8-addon.zip` | Bundled-version replacement or testing |
-| PHP 8.5.9 | `php-8.5.9-addon.zip` | Updated PHP 8.5 testing and support |
-| PHP 8.5.10 | `php-8.5.10-addon.zip` | Updated PHP 8.5 testing and support |
-| PHP 8.5.11 | `php-8.5.11-addon.zip` | Updated PHP 8.5 testing and support |
-| PHP 8.5.12 | `php-8.5.12-1-addon.zip` | Current PHP 8.5 testing and support |
+| PHP 7.3.33 | `php-7.3.33-addon.zip` | Legacy compatibility |
+| PHP 7.4.33 | `php-7.4.33-addon.zip` | Legacy compatibility |
+| PHP 8.2.12 | `php-8.2.12-addon.zip` | Archived / compatibility testing |
+| PHP 8.2.31 | `php-8.2.31-addon.zip` | Archived / compatibility testing |
+| PHP 8.2.33 | `php-8.2.33-addon.zip` | Archived / compatibility testing |
+| PHP 8.2.34 | `php-8.2.34-addon.zip` | Archived / compatibility testing |
+| PHP 8.2.35 | `php-8.2.35-1-addon.zip` | Archived / compatibility testing |
+| PHP 8.2.36 | `php-8.2.36-addon.zip` | New — acceptance pending |
+| PHP 8.3.31 | `php-8.3.31-addon.zip` | Archived / compatibility testing |
+| PHP 8.3.33 | `php-8.3.33-addon.zip` | Archived / compatibility testing |
+| PHP 8.3.35 | `php-8.3.35-addon.zip` | Archived / compatibility testing |
+| PHP 8.3.36 | `php-8.3.36-1-addon.zip` | Archived / compatibility testing |
+| PHP 8.3.37 | `php-8.3.37-addon.zip` | New — acceptance pending |
+| PHP 8.4.20 | `php-8.4.20-addon.zip` | Archived / compatibility testing |
+| PHP 8.4.22 | `php-8.4.22-addon.zip` | Archived / compatibility testing |
+| PHP 8.4.24 | `php-8.4.24-addon.zip` | Archived / compatibility testing |
+| PHP 8.4.25 | `php-8.4.25-addon.zip` | Archived / compatibility testing |
+| PHP 8.4.26 | `php-8.4.26-addon.zip` | Archived / compatibility testing |
+| PHP 8.4.27 | `php-8.4.27-1-addon.zip` | Archived / compatibility testing |
+| PHP 8.4.28 | `php-8.4.28-addon.zip` | New — acceptance pending |
+| PHP 8.5.4 | `php-8.5.4-addon.zip` | Archived / compatibility testing |
+| PHP 8.5.5 | `php-8.5.5-addon.zip` | Archived / compatibility testing |
+| PHP 8.5.6 | `php-8.5.6-addon.zip` | Archived / compatibility testing |
+| PHP 8.5.7 | `php-8.5.7-addon.zip` | Archived / compatibility testing |
+| PHP 8.5.8 | `php-8.5.8-addon.zip` | Bundled default / reinstall |
+| PHP 8.5.9 | `php-8.5.9-addon.zip` | Archived / compatibility testing |
+| PHP 8.5.10 | `php-8.5.10-addon.zip` | Archived / compatibility testing |
+| PHP 8.5.11 | `php-8.5.11-addon.zip` | Archived / compatibility testing |
+| PHP 8.5.12 | `php-8.5.12-1-addon.zip` | Archived / compatibility testing |
+| PHP 8.5.13 | `php-8.5.13-addon.zip` | New — acceptance pending |
+| PHP 8.6.0 | `php-8.6.0-addon.zip` | New — acceptance pending |
 
-**New PHP add-ons added October 27, 2026:**
+PHP 8.5.8 remains bundled with ZAMPP 4.0.5. Additional packages are optional. A `-1` suffix in an archive filename identifies the build revision, not the internal PHP version folder.
 
-- PHP 8.2.35 (`php-8.2.35-1-addon.zip`)
-- PHP 8.3.36 (`php-8.3.36-1-addon.zip`)
-- PHP 8.4.27 (`php-8.4.27-1-addon.zip`)
-- PHP 8.5.12 (`php-8.5.12-1-addon.zip`)
-
-PHP 8.5.8 is already bundled with the main ZAMPP package.
-
-You only need to download a PHP add-on when you want to add another PHP version.
 ---
 
 ## Installing Optional PHP Versions
@@ -328,19 +277,19 @@ ZAMPP\php_versions\
 Correct final path example:
 
 ```text
-ZAMPP\php_versions\8.4.27\php.exe
+ZAMPP\php_versions\8.4.28\php.exe
 ```
 
 Incorrect path example:
 
 ```text
-ZAMPP\php_versions\php-8.4.27-1-addon\8.4.27\php.exe
+ZAMPP\php_versions\php-8.4.28-addon\8.4.28\php.exe
 ```
 
 If the extracted path matches the incorrect example, move the version folder so `php.exe` is directly inside:
 
 ```text
-ZAMPP\php_versions\8.4.24\
+ZAMPP\php_versions\8.4.28\
 ```
 
 ---
@@ -599,27 +548,9 @@ Do not overwrite an existing ZAMPP installation with the 4.0.5 ZIP.
 
 ---
 
-## Repository vs. Release Downloads
-
-The repository contains project files, documentation, and development resources.
-
-For normal users, the recommended download is the main ZIP package from **GitHub Releases**.
-
-Use release assets to download:
-
-- Main ZAMPP package ZIP
-- Optional PHP version add-ons
-- Release notes
-- Checksums
-- Future maintenance updates
-
-Do not download individual files manually unless you are modifying or contributing to the project.
-
----
-
 ## Important Notes
 
-- This package is intended for Windows.
+- This package is intended for local Windows development and testing, not public production hosting.
 - Run `zampp_control.exe` as Administrator.
 - Stop all running services and close `zampp_control.exe` before adding or switching PHP versions.
 - Do not install over an existing ZAMPP folder.
@@ -634,25 +565,6 @@ Do not download individual files manually unless you are modifying or contributi
 - For best results, avoid deeply nested paths and protected system folders.
 - Users who change the MariaDB `root` password should configure `mysql_shutdown.cnf` or create a dedicated `zampp_shutdown` account.
 - Never include private credential files in a public release.
-
----
-
-## Project Goals
-
-The goal of this project is to provide a cleaner, safer, and more flexible ZAMPP experience for Windows users.
-
-Main goals:
-
-- Modernize the default ZAMPP dashboard
-- Improve first-run setup
-- Keep the familiar ZAMPP folder layout
-- Add PHP version switching support
-- Keep PHP add-ons separate from the main package
-- Reduce release size by making extra PHP versions optional
-- Improve MariaDB shutdown safety
-- Improve release cleanup and path portability
-- Provide ready-to-use release ZIPs for users who do not want to clone the repository
-- Maintain independent ZAMPP branding and documentation
 
 ---
 
@@ -688,10 +600,6 @@ Third-party software included with ZAMPP remains subject to the licenses of its 
 
 ---
 
-## Disclaimer
-
-ZAMPP is an independent modernized Windows local development package.
-
-It is not affiliated with, endorsed by, sponsored by, or maintained by Apache Friends.
+## Third-party Components
 
 Apache, MariaDB, PHP, phpMyAdmin, Perl, FileZilla, Tomcat, MercuryMail, and other included components remain the property of their respective projects and contributors. Their inclusion does not imply sponsorship, endorsement, or affiliation.
