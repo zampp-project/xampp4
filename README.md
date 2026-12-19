@@ -1,605 +1,129 @@
-# ZAMPP 4.0.5 Modernized
+# ZAMPP 5.0.0 for Windows
 
-ZAMPP is an independent Windows-focused local web development environment featuring Apache, MariaDB, PHP, phpMyAdmin, a modernized dashboard, and built-in PHP version switching through the ZAMPP Control Panel.
+ZAMPP brings Apache, MariaDB, PHP and phpMyAdmin together for local Windows development. The native 64-bit Control Panel lets you start services, switch PHP versions and check GitHub for updates.
 
-**Current main release:** ZAMPP 4.0.5 Modernized  
-**Bundled PHP:** 8.5.8
+**[Download ZAMPP 5.0.0 for Windows](https://github.com/zampp-project/xampp4/releases/download/5.0.0/zampp-modernized-5.0.0-windows.zip)** · [Release notes](https://github.com/zampp-project/xampp4/releases/tag/5.0.0) · [PHP add-ons](#php-add-ons) · [Community support](https://community.zampp.org/)
 
-[Download ZAMPP from GitHub Releases](https://github.com/zampp-project/xampp4/releases/tag/4.0.5) | [Official website](https://zampp.org/) | [PHP add-ons](https://zampp.org/php-addons.php) | [Community support](https://community.zampp.org/)
+> [!TIP]
+> **Looking for PHP add-ons?** Open [ZAMPP 4.0.5 → Assets](https://github.com/zampp-project/xampp4/releases/tag/4.0.5#assets) and expand **Assets** at the bottom of the page. Select a file named `php-…-addon.zip`. You can use these downloads with the 5.0.0 Control Panel without installing ZAMPP 4.0.5.
 
-> [!WARNING]
-> Download the packaged ZIP from GitHub Releases, not the repository source archive. Extract it into a new, clean directory and run `zampp_control.exe` as Administrator. Do not install over an existing ZAMPP folder. Repository files are intended for development, review, maintenance, and contributions and may not contain all files needed for installation.
+## Install ZAMPP
 
-## Official Publication and Project Notice
+1. Download **`zampp-modernized-5.0.0-windows.zip`** from the [5.0.0 release](https://github.com/zampp-project/xampp4/releases/tag/5.0.0). GitHub’s automatic source archives omit files needed to run ZAMPP.
+2. Verify the ZIP using the checksum below. Extract it into a new, empty folder such as `C:\zampp`. Keep any previous installation separate.
+3. Run `zampp_control.exe` as Administrator. Wait for **Control Panel Ready** while first-run setup configures the local paths, PHP, MariaDB and localhost certificate.
+4. Start **Apache** and **MariaDB**. Open the [local dashboard](http://localhost/) or [phpMyAdmin](http://localhost/phpmyadmin/).
 
-> [!IMPORTANT]
-> ZAMPP is an independent software project and distribution. It is not XAMPP, is not an official XAMPP release, and is not affiliated with, endorsed by, sponsored by, or maintained by Apache Friends.
+You’ll need 64-bit Windows and a compatible Microsoft Visual C++ x64 runtime. If PHP fails its startup check, review the runtime message in the Activity Log before starting Apache.
 
-ZAMPP is developed, packaged, maintained, and distributed independently. References to upstream projects are for historical context, compatibility, inherited filenames, or component identification. Do not represent ZAMPP packages as official XAMPP or Apache Friends releases.
+### Verify the download
 
-Use official ZAMPP channels for releases, add-ons, documentation, and support. Apache Friends is not responsible for ZAMPP builds or compatibility. See the [Publication Statement](https://zampp.org/publication_statement.php) and [Legal Notice](https://zampp.org/legal.php).
-
-## PHP Add-on Update — November 25, 2026
-
-Five new Windows x64 Thread Safe packages have been prepared. These are optional add-ons, not a new main ZAMPP release. Windows runtime acceptance testing has not been confirmed; PHP 8.6.0 in particular requires verification of the VS18 runtime and Apache integration before production of a public release asset.
-
-| PHP version | Package | Build |
-|---|---|---|
-| 8.2.36 | `php-8.2.36-addon.zip` | VS16 · x64 TS |
-| 8.3.37 | `php-8.3.37-addon.zip` | VS16 · x64 TS |
-| 8.4.28 | `php-8.4.28-addon.zip` | VS17 · x64 TS |
-| 8.5.13 | `php-8.5.13-addon.zip` | VS17 · x64 TS |
-| 8.6.0 | `php-8.6.0-addon.zip` | VS18 · x64 TS |
-
----
-
-## Included Components
-
-This release includes:
-
-- Apache 2.4.68
-- MariaDB 12.3.2
-- phpMyAdmin 5.2.3
-- MercuryMail
-- FileZilla FTP Server
-- Tomcat
-- Perl
-- PHP 8.5.8 as the default bundled PHP version
-- ZAMPP Control Panel 4.0.5
-- Modernized ZAMPP dashboard
-- Updated setup, start, and stop scripts
-- PHP version dropdown in the ZAMPP Control Panel
-- Optional PHP version add-on support
-- Windows unblock helper script
-- Graceful MariaDB shutdown support
-- Optional MariaDB shutdown credential-file support
-- Updated MariaDB shutdown documentation
-- Updated phpMyAdmin `controluser` and `pma` documentation
-- Updated ZAMPP favicon and branding
-
----
-
-## ZAMPP 4.0.5 Release Highlights
-
-ZAMPP 4.0.5 is a maintenance, data-integrity, packaging, documentation, and control-panel usability release.
-
-This release includes:
-
-- Corrected MariaDB shutdown error reporting
-- Graceful MariaDB shutdown in standalone mode
-- Removal of forced `mysqld.exe` termination from the normal Stop action
-- Improved preservation of MariaDB account, password, privilege, database, and transaction changes
-- Optional secure MariaDB shutdown credential-file support
-- Added `mysql_shutdown.cnf.example`
-- Added dedicated `zampp_shutdown` account documentation
-- Added MariaDB `GRANT SHUTDOWN` documentation
-- Added phpMyAdmin `controluser` and `pma` documentation
-- Corrected PHP version selector labeling
-- Improved first-run setup
-- Improved PHP version activation
-- Improved release cleanup
-- Improved path normalization
-- Corrected Apache forward-slash path handling
-- Sanitized MariaDB release state
-- Updated local dashboard
-- Updated dashboard favicon
-- Updated ZAMPP branding and project notices
-- Updated optional PHP add-on support
-
----
-
-## First-Run Instructions
-
-1. Download the main ZAMPP ZIP from GitHub Releases.
-2. Extract it to a clean folder.
-
-Recommended examples:
-
-```text
-C:\ZAMPP
-D:\ZAMPP
-F:\ZAMPP
-```
-
-3. Do **not** extract over an existing ZAMPP folder.
-4. Right-click:
-
-```text
-zampp_control.exe
-```
-
-5. Choose **Run as administrator**.
-6. Allow the first-run setup to complete.
-7. Confirm that the control panel reports:
-
-```text
-First-run setup completed successfully.
-```
-
-8. Start Apache.
-9. Start MySQL/MariaDB.
-10. Open the local ZAMPP dashboard.
-11. Use the PHP version dropdown if another installed PHP version is needed.
-
-On first run, the setup process:
-
-- Detects the real installation path
-- Rewrites portable configuration paths
-- Creates the active `php\` junction
-- Activates the selected PHP version
-- Updates Apache PHP configuration
-- Creates first-run completion state
-- Prepares the local ZAMPP environment
-
----
-
-## Verified First-Run Operation
-
-The final ZAMPP 4.0.5 release candidate completed the following validation successfully:
-
-- First-run setup completed successfully
-- Installation paths were rewritten to the actual test folder
-- PHP 8.5.8 activated successfully
-- Apache started successfully
-- MariaDB started successfully
-- MariaDB completed a clean administrative shutdown
-- Apache stopped successfully
-- The ZAMPP Control Panel completed initialization normally
-
-Validated control-panel output included:
-
-```text
-First-run setup completed successfully.
-Active PHP version is now 8.5.8
-Status change detected: running
-MySQL shutdown request completed successfully.
-Status change detected: stopped
-```
-
----
-
-## PHP Version Setup
-
-PHP 8.5.8 is included as the default bundled PHP version.
-
-It is stored in:
-
-```text
-php_versions\8.5.8\
-```
-
-The active PHP directory is:
-
-```text
-php\
-```
-
-The active `php\` directory is created automatically during first run from the selected PHP version under:
-
-```text
-php_versions\
-```
-
-Do **not** manually create, populate, or replace files inside the active `php\` directory before first run.
-
-Default bundled PHP version:
-
-```text
-PHP 8.5.8
-```
-
----
-
-## PHP Version Dropdown
-
-The ZAMPP Control Panel includes a PHP version dropdown labeled:
-
-```text
-PHP Version:
-```
-
-Use this dropdown to select the PHP version you want ZAMPP to use.
-
-When a PHP version is selected, the control panel:
-
-1. Validates the selected version folder.
-2. Stops incompatible running services when required.
-3. Updates the active `php\` junction.
-4. Updates Apache PHP configuration.
-5. Records the selected version.
-6. Reports the active version in the control-panel status area.
-
-After optional PHP add-ons are installed, those versions should appear in the dropdown automatically.
-
----
-
-## Optional PHP Add-ons
-
-Install additional PHP versions without downloading the full ZAMPP package again. The catalog contains 31 packages, including the five newly prepared builds. Obtain published assets from GitHub Releases. Older versions are retained for local compatibility testing; they should not be treated as security-supported releases.
-
-| PHP version | Add-on ZIP | Status / purpose |
-|---|---|---|
-| PHP 7.3.33 | `php-7.3.33-addon.zip` | Legacy compatibility |
-| PHP 7.4.33 | `php-7.4.33-addon.zip` | Legacy compatibility |
-| PHP 8.2.12 | `php-8.2.12-addon.zip` | Archived / compatibility testing |
-| PHP 8.2.31 | `php-8.2.31-addon.zip` | Archived / compatibility testing |
-| PHP 8.2.33 | `php-8.2.33-addon.zip` | Archived / compatibility testing |
-| PHP 8.2.34 | `php-8.2.34-addon.zip` | Archived / compatibility testing |
-| PHP 8.2.35 | `php-8.2.35-1-addon.zip` | Archived / compatibility testing |
-| PHP 8.2.36 | `php-8.2.36-addon.zip` | New — acceptance pending |
-| PHP 8.3.31 | `php-8.3.31-addon.zip` | Archived / compatibility testing |
-| PHP 8.3.33 | `php-8.3.33-addon.zip` | Archived / compatibility testing |
-| PHP 8.3.35 | `php-8.3.35-addon.zip` | Archived / compatibility testing |
-| PHP 8.3.36 | `php-8.3.36-1-addon.zip` | Archived / compatibility testing |
-| PHP 8.3.37 | `php-8.3.37-addon.zip` | New — acceptance pending |
-| PHP 8.4.20 | `php-8.4.20-addon.zip` | Archived / compatibility testing |
-| PHP 8.4.22 | `php-8.4.22-addon.zip` | Archived / compatibility testing |
-| PHP 8.4.24 | `php-8.4.24-addon.zip` | Archived / compatibility testing |
-| PHP 8.4.25 | `php-8.4.25-addon.zip` | Archived / compatibility testing |
-| PHP 8.4.26 | `php-8.4.26-addon.zip` | Archived / compatibility testing |
-| PHP 8.4.27 | `php-8.4.27-1-addon.zip` | Archived / compatibility testing |
-| PHP 8.4.28 | `php-8.4.28-addon.zip` | New — acceptance pending |
-| PHP 8.5.4 | `php-8.5.4-addon.zip` | Archived / compatibility testing |
-| PHP 8.5.5 | `php-8.5.5-addon.zip` | Archived / compatibility testing |
-| PHP 8.5.6 | `php-8.5.6-addon.zip` | Archived / compatibility testing |
-| PHP 8.5.7 | `php-8.5.7-addon.zip` | Archived / compatibility testing |
-| PHP 8.5.8 | `php-8.5.8-addon.zip` | Bundled default / reinstall |
-| PHP 8.5.9 | `php-8.5.9-addon.zip` | Archived / compatibility testing |
-| PHP 8.5.10 | `php-8.5.10-addon.zip` | Archived / compatibility testing |
-| PHP 8.5.11 | `php-8.5.11-addon.zip` | Archived / compatibility testing |
-| PHP 8.5.12 | `php-8.5.12-1-addon.zip` | Archived / compatibility testing |
-| PHP 8.5.13 | `php-8.5.13-addon.zip` | New — acceptance pending |
-| PHP 8.6.0 | `php-8.6.0-addon.zip` | New — acceptance pending |
-
-PHP 8.5.8 remains bundled with ZAMPP 4.0.5. Additional packages are optional. A `-1` suffix in an archive filename identifies the build revision, not the internal PHP version folder.
-
----
-
-## Installing Optional PHP Versions
-
-To install an optional PHP version:
-
-1. Stop all running services from the ZAMPP Control Panel.
-2. Quit and close `zampp_control.exe`.
-3. Download the PHP version add-on ZIP from GitHub Releases.
-4. Extract the version folder into:
-
-```text
-ZAMPP\php_versions\
-```
-
-5. Confirm that `php.exe` is directly inside the version folder.
-6. Start `zampp_control.exe` again as Administrator.
-7. Use the PHP version dropdown to select the new PHP version.
-8. Allow the control panel to activate the selected version.
-9. Start Apache and any other required services.
-
-Correct final path example:
-
-```text
-ZAMPP\php_versions\8.4.28\php.exe
-```
-
-Incorrect path example:
-
-```text
-ZAMPP\php_versions\php-8.4.28-addon\8.4.28\php.exe
-```
-
-If the extracted path matches the incorrect example, move the version folder so `php.exe` is directly inside:
-
-```text
-ZAMPP\php_versions\8.4.28\
-```
-
----
-
-## Graceful MariaDB Shutdown
-
-ZAMPP Control Panel 4.0.5 uses MariaDB's administrative shutdown mechanism when MariaDB is running in standalone mode.
-
-This allows MariaDB to:
-
-- Flush pending database changes
-- Close storage engines correctly
-- Preserve recent database changes
-- Preserve account and password changes
-- Preserve privilege-table updates
-- Finish transaction-log processing
-- Stop without forced process termination
-
-If the graceful shutdown request fails, the control panel reports the failure and leaves MariaDB running.
-
-The normal Stop action does not automatically force-terminate:
-
-```text
-mysqld.exe
-```
-
-When MariaDB is installed as a Windows service, ZAMPP uses the Windows Service Control Manager.
-
----
-
-## Corrected MariaDB Shutdown Error Reporting
-
-Earlier shutdown handling could display a misleading message such as:
-
-```text
-Unable to stop MySQL cleanly, return code: 1 - Incorrect function.
-```
-
-The `mysqladmin` application exit code was being interpreted as though it were a Windows system error code.
-
-ZAMPP Control Panel 4.0.5 now reports the administrative shutdown failure directly and provides guidance when MariaDB shutdown credentials are missing or invalid.
-
-Example:
-
-```text
-Unable to stop MySQL cleanly. mysqladmin returned exit code 1.
-Check mysql_shutdown.cnf and the MariaDB log.
-```
-
-The control panel does not automatically force-terminate MariaDB when the graceful shutdown request fails.
-
----
-
-## MariaDB Shutdown Credentials
-
-Fresh local installations can continue using the bundled passwordless local `root` configuration.
-
-Users who protect the MariaDB `root` account must configure shutdown credentials so the ZAMPP Control Panel can continue to stop MariaDB cleanly.
-
-ZAMPP includes:
-
-```text
-mysql\bin\mysql_shutdown.cnf.example
-```
-
-To configure shutdown credentials:
-
-1. Copy:
-
-```text
-mysql_shutdown.cnf.example
-```
-
-2. Rename the copied file to:
-
-```text
-mysql_shutdown.cnf
-```
-
-3. Enter the appropriate local MariaDB credentials.
-
-Example:
-
-```ini
-[client]
-user=zampp_shutdown
-password=REPLACE_WITH_SECURE_PASSWORD
-host=localhost
-protocol=tcp
-```
-
-The completed file must be stored at:
-
-```text
-mysql\bin\mysql_shutdown.cnf
-```
-
-> [!WARNING]
-> Never commit, upload, publish, distribute, or include `mysql_shutdown.cnf` in a public release.
->
-> The file may contain a private MariaDB username and password.
-
-The public ZAMPP package includes only:
-
-```text
-mysql_shutdown.cnf.example
-```
-
----
-
-## Recommended Dedicated Shutdown Account
-
-Instead of storing the MariaDB `root` credentials, users may create a dedicated local account with only the `SHUTDOWN` privilege.
-
-Example:
-
-```sql
-CREATE USER 'zampp_shutdown'@'localhost'
-IDENTIFIED BY 'REPLACE_WITH_SECURE_PASSWORD';
-
-GRANT SHUTDOWN ON *.* TO 'zampp_shutdown'@'localhost';
-
-FLUSH PRIVILEGES;
-```
-
-Recommended role separation:
-
-```text
-root
-  Full MariaDB administration
-
-zampp_shutdown
-  ZAMPP Control Panel graceful shutdown only
-
-pma / controluser
-  Optional phpMyAdmin configuration storage only
-```
-
-The optional phpMyAdmin `pma` account should not be reused as the ZAMPP shutdown account.
-
----
-
-## phpMyAdmin `controluser` and `pma`
-
-The phpMyAdmin `controluser` is an optional MariaDB account used for advanced phpMyAdmin configuration-storage features.
-
-These features may include:
-
-- Bookmarks
-- Relation metadata
-- Saved searches
-- User preferences
-- Configuration storage
-
-The `controluser` is not required for normal phpMyAdmin login.
-
-ZAMPP 4.0.5 does not require a `pma` account by default.
-
-The `pma` account is not used by the ZAMPP Control Panel to stop MariaDB and should not be granted `SHUTDOWN` simply to reuse it for another purpose.
-
-Applications using Doctrine or another database abstraction layer should use their own dedicated application database account.
-
----
-
-## Dashboard Documentation
-
-The local ZAMPP dashboard includes documentation for:
-
-- `mysql_shutdown.cnf`
-- The dedicated `zampp_shutdown` account
-- MariaDB `GRANT SHUTDOWN`
-- phpMyAdmin `controluser`
-- The optional `pma` account
-- Password rotation
-- Privilege verification
-- Account removal
-- Role separation
-- Failed-shutdown troubleshooting
-
-The dashboard also includes updated ZAMPP favicon and branding assets.
-
----
-
-## Windows File Blocking
-
-Windows may block files downloaded from GitHub because they originated from the internet.
-
-If ZAMPP does not start correctly, or if Windows blocks scripts or executables, run the included unblock helper from the extracted ZAMPP folder.
-
-Open PowerShell as Administrator and run:
+In PowerShell, adjust the path if you saved the ZIP elsewhere.
 
 ```powershell
-Set-Location "C:\path\to\ZAMPP"
-
-powershell.exe -NoProfile -ExecutionPolicy Bypass `
-  -File ".\unblock_ZAMPP.ps1"
+(Get-FileHash "$env:USERPROFILE\Downloads\zampp-modernized-5.0.0-windows.zip" -Algorithm SHA256).Hash
 ```
 
-Example:
-
-```powershell
-Set-Location "D:\ZAMPP"
-
-powershell.exe -NoProfile -ExecutionPolicy Bypass `
-  -File ".\unblock_ZAMPP.ps1"
-```
-
-After the unblock process finishes, run `zampp_control.exe` as Administrator again.
-
----
-
-## Recommended Install Location
-
-Recommended install locations:
+Expected SHA-256 for the Windows ZIP
 
 ```text
-C:\ZAMPP
-D:\ZAMPP
-F:\ZAMPP
+A1FD3B11A1B38636FB563574E232E8E5E415ADCAB798C1C5D96F03FD92D93356
 ```
 
-Avoid protected Windows folders:
+If the values differ, stop and check the file against the official release. The Control Panel executable is unsigned, so Windows may display an unknown publisher warning.
+
+## PHP add-ons
+
+**PHP 8.6.1 is included.** Download another version only if a project needs it. The [ZAMPP PHP add-on catalog](https://zampp.org/php-addons.php) and [GitHub Releases](https://github.com/zampp-project/xampp4/releases) provide additional download options.
+
+### Download from the Control Panel
+
+1. Open **Updates → Check now** and select **PHP Add-ons**.
+2. Enable **Show all versions** to see earlier builds. Enable **Include legacy PHP 7.x** for older projects.
+3. Select a package and click **Download ZIP**. Choose a new filename and wait for **SHA-256 verified**.
+
+The Update Manager checks packages across releases, including the 4.0.5 assets. It verifies downloads against GitHub’s SHA-256 digest and leaves installation to you. If a version is older than the one installed in that branch, the download button may be disabled.
+
+### Download directly from GitHub
+
+Choose a version below to download its ZIP from the **4.0.5** release. The links include the package revision where applicable. PHP 8.6.0 is an earlier build than the bundled 8.6.1.
+
+| PHP branch | Add-on downloads, newest first |
+|---|---|
+| 8.6 | [8.6.0](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.6.0-addon.zip) |
+| 8.5 | [8.5.13](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.13-addon.zip) · [8.5.12](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.12-1-addon.zip) · [8.5.11](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.11-addon.zip) · [8.5.10](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.10-addon.zip) · [8.5.9](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.9-addon.zip) · [8.5.8](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.8-addon.zip) · [8.5.7](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.7-addon.zip) · [8.5.6](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.6-addon.zip) · [8.5.5](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.5-addon.zip) · [8.5.4](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.4-addon.zip) |
+| 8.4 | [8.4.28](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.4.28-addon.zip) · [8.4.27](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.4.27-1-addon.zip) · [8.4.26](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.4.26-addon.zip) · [8.4.25](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.4.25-addon.zip) · [8.4.24](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.4.24-addon.zip) · [8.4.22](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.4.22-addon.zip) · [8.4.20](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.4.20-addon.zip) |
+| 8.3 | [8.3.37](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.3.37-addon.zip) · [8.3.36](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.3.36-1-addon.zip) · [8.3.35](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.3.35-addon.zip) · [8.3.33](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.3.33-addon.zip) · [8.3.31](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.3.31-addon.zip) |
+| 8.2 | [8.2.36](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.2.36-addon.zip) · [8.2.35](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.2.35-1-addon.zip) · [8.2.34](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.2.34-addon.zip) · [8.2.33](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.2.33-addon.zip) · [8.2.31](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.2.31-addon.zip) · [8.2.12](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.2.12-addon.zip) |
+| 7.4 (legacy) | [7.4.33](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-7.4.33-addon.zip) |
+| 7.3 (legacy) | [7.3.33](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-7.3.33-addon.zip) |
+
+### Install and switch PHP versions
+
+1. Stop Apache and close the Control Panel.
+2. Extract the ZIP into a temporary folder. Locate the numbered folder containing `php.exe` and `php.ini`.
+3. Copy that folder into **`php_versions\`** under your ZAMPP installation. Keep existing versions intact.
+4. Reopen the Control Panel, choose the version under **Active PHP**, then start Apache.
+5. Check **PHPInfo** on the local dashboard to confirm which version Apache loaded.
+
+For PHP 8.5.13, the files should be directly inside the version folder.
 
 ```text
-C:\Program Files\ZAMPP
-C:\Windows\ZAMPP
+C:\zampp\php_versions\8.5.13\php.exe
+C:\zampp\php_versions\8.5.13\php.ini
 ```
 
-Protected Windows folders may cause permission, junction, configuration, service, or log-writing issues.
+If the version is missing from the selector, check for an extra folder such as `php-8.5.13-addon\` between `php_versions\` and `8.5.13\`. The Control Panel manages the active `php\` junction automatically. Leave that folder alone.
 
-For best results:
+Use legacy versions only for isolated compatibility testing. Check your application, extensions and runtime requirements before switching.
 
-- Use a short installation path
-- Avoid deeply nested folders
-- Avoid special characters in the directory name
-- Do not install over an existing ZAMPP directory
+## What’s included
 
----
+| Component | Version |
+|---|---|
+| ZAMPP Control Panel | 5.0.0 · Windows x64 |
+| Apache | 2.4.72 |
+| PHP | 8.6.1 |
+| MariaDB | 12.3.2 |
+| phpMyAdmin | 5.2.3 |
+| OpenSSL | 3.5.10 |
 
-## Upgrading From an Earlier Release
+The distribution also includes Perl, FileZilla Server, MercuryMail and Tomcat.
 
-Before upgrading:
+### Control Panel highlights
 
-1. Stop Apache, MariaDB, and all other services.
-2. Exit the ZAMPP Control Panel.
-3. Back up your websites and application files.
-4. Export or back up your databases.
-5. Back up custom Apache, PHP, MariaDB, and phpMyAdmin configuration.
-6. Extract ZAMPP 4.0.5 into a new folder.
-7. Complete first-run setup.
-8. Verify Apache and MariaDB startup.
-9. Restore projects and databases selectively.
-10. Reapply reviewed configuration changes manually.
+- **Dashboard** shows service status, ports, process IDs, virtual hosts, CPU and memory use.
+- **Check Apache** validates the configuration. The Activity Log records startup, PHP selection and shutdown messages.
+- **Updates** compares your version with GitHub releases and displays release notes. Configure automatic checks and prereleases under **Updates → Settings**. Checks contact GitHub over HTTPS. Preferences are stored locally per Windows user.
+- **Security Inventory** lists available module files. File presence alone does not establish that protection is enabled.
 
-Do not overwrite an existing ZAMPP installation with the 4.0.5 ZIP.
+## Migrating from an earlier version
 
----
+Back up your projects, export your databases and save custom virtual hosts, certificates, extensions and configuration files. Stop the old services before starting the new installation to avoid port conflicts.
 
-## Important Notes
+Install 5.0.0 in a separate folder. Confirm that the dashboard and phpMyAdmin work, then migrate your projects and import your database exports. Review custom settings individually. Avoid overwriting the new MariaDB data directory or copying old configuration files wholesale. Keep your backup until you have tested your projects.
 
-- This package is intended for local Windows development and testing, not public production hosting.
-- Run `zampp_control.exe` as Administrator.
-- Stop all running services and close `zampp_control.exe` before adding or switching PHP versions.
-- Do not install over an existing ZAMPP folder.
-- Extract to a clean folder before first use.
-- Do not manually create or place files in the active `php\` folder before first run.
-- The active `php\` folder is created automatically from the selected version inside `php_versions\`.
-- Optional PHP versions must be installed into `php_versions\`.
-- If Windows blocks files, use `unblock_ZAMPP.ps1` before running the control panel.
-- PHP 8.5.8 is already included with the main package.
-- PHP add-ons are only needed when another PHP version is required.
-- When extracting a PHP add-on, make sure `php.exe` is directly inside the version folder.
-- For best results, avoid deeply nested paths and protected system folders.
-- Users who change the MariaDB `root` password should configure `mysql_shutdown.cnf` or create a dedicated `zampp_shutdown` account.
-- Never include private credential files in a public release.
+## MariaDB shutdown and credentials
 
----
+When MariaDB runs in standalone mode, the Control Panel requests a graceful shutdown. If that request fails, MariaDB stays running. Check the Activity Log, MariaDB log and shutdown credentials before retrying.
 
-## Security Notes
+If you change the MariaDB root password, configure a dedicated local shutdown account with the `SHUTDOWN` privilege. See the [local shutdown guide](http://localhost/dashboard/docs/mysql-shutdown-cnf.html) after starting Apache.
+
+1. Copy `mysql\bin\mysql_shutdown.cnf.example` to `mysql\bin\mysql_shutdown.cnf`.
+2. Enter the credentials for the account you created. Keep the optional phpMyAdmin `pma` control account separate.
+3. Restrict access to the credential file and test **Stop** from the Control Panel.
 
 > [!WARNING]
-> Never commit or publicly distribute:
->
-> - MariaDB usernames or passwords
-> - `mysql_shutdown.cnf`
-> - Shutdown credential files
-> - Private keys
-> - Local `.env` files
-> - API tokens
-> - Local database backups containing private data
-> - Test logs or machine-specific paths
+> Keep `mysql_shutdown.cnf`, private keys, database files and local secrets out of public archives and source control. Share only the example configuration.
 
-The public release includes only:
+## Local development and HTTPS
 
-```text
-mysql_shutdown.cnf.example
-```
+ZAMPP is intended for local development and testing. Keep services private unless you have configured authentication, network restrictions and appropriate security controls. The locally generated HTTPS certificate is self-signed, so browsers may display a trust warning for localhost.
 
-The real credential file must be created locally by the user.
+## Support and project information
 
----
+[Official website](https://zampp.org/) · [Community support](https://community.zampp.org/) · [Report an issue](https://github.com/zampp-project/xampp4/issues) · [All releases](https://github.com/zampp-project/xampp4/releases)
 
-## License
+ZAMPP is an independent project based on an earlier XAMPP distribution. It is not an official XAMPP release and is not affiliated with, endorsed by, sponsored by or maintained by Apache Friends. See the [Publication Statement](https://zampp.org/publication_statement.php) and [Legal Notice](https://zampp.org/legal.php).
 
-This project is released under the GPL-3.0 license.
-
-Third-party software included with ZAMPP remains subject to the licenses of its respective projects and contributors.
-
----
-
-## Third-party Components
-
-Apache, MariaDB, PHP, phpMyAdmin, Perl, FileZilla, Tomcat, MercuryMail, and other included components remain the property of their respective projects and contributors. Their inclusion does not imply sponsorship, endorsement, or affiliation.
+ZAMPP is released under GPL-3.0. Bundled third-party components retain their respective licenses and ownership.
