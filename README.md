@@ -2,7 +2,7 @@
 
 ZAMPP brings Apache, MariaDB, PHP and phpMyAdmin together for local Windows development. The native 64-bit Control Panel lets you start services, switch PHP versions and check GitHub for updates.
 
-**[Download ZAMPP 5.0.0 for Windows](https://github.com/zampp-project/xampp4/releases/download/5.0.0/zampp-modernized-5.0.0-windows.zip)** · [Release notes](https://github.com/zampp-project/xampp4/releases/tag/5.0.0) · [PHP add-ons](#php-add-ons) · [Community support](https://community.zampp.org/)
+**[Download ZAMPP 5.0.0 for Windows](https://github.com/zampp-project/xampp4/releases/download/5.0.0/zampp-modernized-5.0.0-windows.zip)** · [Release notes](https://github.com/zampp-project/xampp4/releases/tag/5.0.0) · [PHP add-ons](#php-add-ons) · [Community support on GitHub Discussions](https://github.com/zampp-project/xampp4/discussions)
 
 ![ZAMPP Control Panel 5.0.0 dashboard showing service controls, the activity log and PHP 8.6.1 selected](docs/images/zampp-control-panel-5.0.0.webp)
 
@@ -114,7 +114,7 @@ ZAMPP is intended for local development and testing. Keep services private unles
 
 ## Support and project information
 
-[Official website](https://zampp.org/) · [Community support](https://community.zampp.org/) · [Report an issue](https://github.com/zampp-project/xampp4/issues) · [All releases](https://github.com/zampp-project/xampp4/releases)
+[Official website](https://zampp.org/) · [Community support on GitHub Discussions](https://github.com/zampp-project/xampp4/discussions) · [Report a ZAMPP bug](https://github.com/zampp-project/xampp4/issues/new?template=bug_report.yml) · [All releases](https://github.com/zampp-project/xampp4/releases)
 
 ZAMPP is an independent project based on an earlier XAMPP distribution. It is not an official XAMPP release and is not affiliated with, endorsed by, sponsored by or maintained by Apache Friends. See the [Publication Statement](https://zampp.org/publication_statement.php) and [Legal Notice](https://zampp.org/legal.php).
 

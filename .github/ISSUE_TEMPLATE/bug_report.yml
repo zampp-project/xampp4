@@ -1,0 +1,81 @@
+name: ZAMPP bug report
+description: Report a reproducible problem with ZAMPP for Windows.
+title: "[ZAMPP bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For setup questions or troubleshooting, ask in [ZAMPP Discussions](https://github.com/zampp-project/xampp4/discussions).
+        Search [existing issues](https://github.com/zampp-project/xampp4/issues) before filing a report.
+
+        **This report is public.** Remove passwords, tokens, personal data and private paths from logs and screenshots. Do not post security vulnerabilities here.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Installation or upgrade
+        - Control Panel or Update Manager
+        - Apache
+        - MariaDB or phpMyAdmin
+        - PHP version switching
+        - SSL or virtual hosts
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: zampp
+    attributes:
+      label: "ZAMPP version"
+      placeholder: "5.0.0 or unknown"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: "Windows edition, build and architecture"
+      placeholder: "Windows 11 Pro, build 26300, x64"
+    validations:
+      required: true
+  - type: input
+    id: panel
+    attributes:
+      label: "Control Panel version"
+      placeholder: "5.0.0"
+    validations:
+      required: false
+  - type: input
+    id: php
+    attributes:
+      label: "Active PHP version"
+      placeholder: "8.6.1"
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+      placeholder: "1. Open …\n2. Select …\n3. Observe …"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected result"
+      placeholder: "What should have happened?"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual result"
+      placeholder: "What happened instead? Include the exact error if available."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Logs or screenshots"
+      placeholder: "Include only the relevant, redacted Activity Log lines or screenshots."
+    validations:
+      required: false
