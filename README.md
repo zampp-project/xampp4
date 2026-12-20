@@ -7,7 +7,7 @@ ZAMPP brings Apache, MariaDB, PHP and phpMyAdmin together for local Windows deve
 ![ZAMPP Control Panel 5.0.0 dashboard showing service controls, the activity log and PHP 8.6.1 selected](docs/images/zampp-control-panel-5.0.0.webp)
 
 > [!TIP]
-> **Looking for PHP add-ons?** Open [ZAMPP 4.0.5 → Assets](https://github.com/zampp-project/xampp4/releases/tag/4.0.5#assets) and expand **Assets** at the bottom of the page. Select a file named `php-…-addon.zip`. You can use these downloads with the 5.0.0 Control Panel without installing ZAMPP 4.0.5.
+> **Looking for PHP add-ons?** Visit [ZAMPP PHP Add-ons](https://github.com/zampp-project/php-addons) for current and legacy Windows ZIPs, SHA-256 checksums and installation instructions.
 
 ## Install ZAMPP
 
@@ -36,7 +36,7 @@ If the values differ, stop and check the file against the official release. The 
 
 ## PHP add-ons
 
-**PHP 8.6.1 is included.** Download another version only if a project needs it. The [ZAMPP PHP add-on catalog](https://zampp.org/php-addons.php) and [GitHub Releases](https://github.com/zampp-project/xampp4/releases) provide additional download options.
+**PHP 8.6.1 is included.** Download another version only if a project needs it. Browse [ZAMPP PHP Add-ons](https://github.com/zampp-project/php-addons) for all available versions.
 
 ### Download from the Control Panel
 
@@ -48,17 +48,7 @@ The Update Manager checks packages across releases, including the 4.0.5 assets. 
 
 ### Download directly from GitHub
 
-Choose a version below to download its ZIP from the **4.0.5** release. The links include the package revision where applicable. PHP 8.6.0 is an earlier build than the bundled 8.6.1.
-
-| PHP branch | Add-on downloads, newest first |
-|---|---|
-| 8.6 | [8.6.0](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.6.0-addon.zip) |
-| 8.5 | [8.5.13](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.13-addon.zip) · [8.5.12](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.12-1-addon.zip) · [8.5.11](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.11-addon.zip) · [8.5.10](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.10-addon.zip) · [8.5.9](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.9-addon.zip) · [8.5.8](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.8-addon.zip) · [8.5.7](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.7-addon.zip) · [8.5.6](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.6-addon.zip) · [8.5.5](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.5-addon.zip) · [8.5.4](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.5.4-addon.zip) |
-| 8.4 | [8.4.28](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.4.28-addon.zip) · [8.4.27](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.4.27-1-addon.zip) · [8.4.26](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.4.26-addon.zip) · [8.4.25](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.4.25-addon.zip) · [8.4.24](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.4.24-addon.zip) · [8.4.22](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.4.22-addon.zip) · [8.4.20](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.4.20-addon.zip) |
-| 8.3 | [8.3.37](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.3.37-addon.zip) · [8.3.36](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.3.36-1-addon.zip) · [8.3.35](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.3.35-addon.zip) · [8.3.33](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.3.33-addon.zip) · [8.3.31](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.3.31-addon.zip) |
-| 8.2 | [8.2.36](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.2.36-addon.zip) · [8.2.35](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.2.35-1-addon.zip) · [8.2.34](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.2.34-addon.zip) · [8.2.33](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.2.33-addon.zip) · [8.2.31](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.2.31-addon.zip) · [8.2.12](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-8.2.12-addon.zip) |
-| 7.4 (legacy) | [7.4.33](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-7.4.33-addon.zip) |
-| 7.3 (legacy) | [7.3.33](https://github.com/zampp-project/xampp4/releases/download/4.0.5/php-7.3.33-addon.zip) |
+Choose your PHP branch in the [download table](https://github.com/zampp-project/php-addons#download-a-php-zip). Follow the [SHA-256 verification steps](https://github.com/zampp-project/php-addons#verify-the-zip) before extracting the ZIP.
 
 ### Install and switch PHP versions
 
@@ -68,14 +58,14 @@ Choose a version below to download its ZIP from the **4.0.5** release. The links
 4. Reopen the Control Panel, choose the version under **Active PHP**, then start Apache.
 5. Check **PHPInfo** on the local dashboard to confirm which version Apache loaded.
 
-For PHP 8.5.13, the files should be directly inside the version folder.
+For PHP 8.5.14, the files should be directly inside the version folder.
 
 ```text
-C:\zampp\php_versions\8.5.13\php.exe
-C:\zampp\php_versions\8.5.13\php.ini
+C:\zampp\php_versions\8.5.14\php.exe
+C:\zampp\php_versions\8.5.14\php.ini
 ```
 
-If the version is missing from the selector, check for an extra folder such as `php-8.5.13-addon\` between `php_versions\` and `8.5.13\`. The Control Panel manages the active `php\` junction automatically. Leave that folder alone.
+If the version is missing from the selector, check for an extra folder such as `php-8.5.14-addon\` between `php_versions\` and `8.5.14\`. The Control Panel manages the active `php\` junction automatically. Leave that folder alone.
 
 Use legacy versions only for isolated compatibility testing. Check your application, extensions and runtime requirements before switching.
 
