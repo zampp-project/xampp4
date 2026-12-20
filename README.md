@@ -4,6 +4,8 @@ ZAMPP brings Apache, MariaDB, PHP and phpMyAdmin together for local Windows deve
 
 **[Download ZAMPP 5.0.0 for Windows](https://github.com/zampp-project/xampp4/releases/download/5.0.0/zampp-modernized-5.0.0-windows.zip)** · [Release notes](https://github.com/zampp-project/xampp4/releases/tag/5.0.0) · [PHP add-ons](#php-add-ons) · [Community support](https://community.zampp.org/)
 
+![ZAMPP Control Panel 5.0.0 dashboard showing service controls, the activity log and PHP 8.6.1 selected](docs/images/zampp-control-panel-5.0.0.webp)
+
 > [!TIP]
 > **Looking for PHP add-ons?** Open [ZAMPP 4.0.5 → Assets](https://github.com/zampp-project/xampp4/releases/tag/4.0.5#assets) and expand **Assets** at the bottom of the page. Select a file named `php-…-addon.zip`. You can use these downloads with the 5.0.0 Control Panel without installing ZAMPP 4.0.5.
 
