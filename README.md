@@ -6,7 +6,11 @@
 [![PHP](https://img.shields.io/badge/PHP-8.6.1-777BB4?style=flat-square&logo=php&logoColor=white)](https://github.com/zampp-project/php-addons)
 [![Updates](https://img.shields.io/badge/Updates-Authenticated-2E7D32?style=flat-square)](https://github.com/zampp-project/component-updates)
 [![License](https://img.shields.io/badge/License-GPL--3.0-555555?style=flat-square)](https://github.com/zampp-project/xampp4)
-
+> [!IMPORTANT]
+> **Holiday Notice:** The ZAMPP Development Team will be on holiday break from **December 24, 2026**, through **January 4, 2027**. Support responses may be delayed during this period.
+>
+> We wish everyone a Merry Christmas and a Happy New Year!
+> 
 ZAMPP is an independent Windows local development distribution combining Apache, MariaDB, PHP and phpMyAdmin with a native 64-bit Control Panel. Manage services, switch between installed PHP versions, configure local sites and check for updates from one interface.
 
 **[Download ZAMPP 5.0.2 for Windows](https://github.com/zampp-project/xampp4/releases/download/5.0.2/zampp-modernized-5.0.2-windows.zip)** · [Release notes](https://github.com/zampp-project/xampp4/releases/tag/5.0.2) · [Checksums](https://github.com/zampp-project/xampp4/releases/download/5.0.2/SHA256SUMS.txt) · [Official website](https://zampp.org/)
