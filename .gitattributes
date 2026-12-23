@@ -1,2 +1,2 @@
 # Third-party license documentation
-licenses/** linguist-documentation=true
+licenses/** linguist-documentation=true linguist-detectable=false
