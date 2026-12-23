@@ -1,3 +1,4 @@
+
 # ZAMPP 5.0.2 for Windows
 
 [![Release](https://img.shields.io/github/v/release/zampp-project/xampp4?label=Release&color=0078D4&style=flat-square)](https://github.com/zampp-project/xampp4/releases/latest)
@@ -5,7 +6,6 @@
 [![PHP](https://img.shields.io/badge/PHP-8.6.1-777BB4?style=flat-square&logo=php&logoColor=white)](https://github.com/zampp-project/php-addons)
 [![Updates](https://img.shields.io/badge/Updates-Authenticated-2E7D32?style=flat-square)](https://github.com/zampp-project/component-updates)
 [![License](https://img.shields.io/badge/License-GPL--3.0-555555?style=flat-square)](https://github.com/zampp-project/xampp4)
-
 
 ZAMPP is an independent Windows local development distribution combining Apache, MariaDB, PHP and phpMyAdmin with a native 64-bit Control Panel. Manage services, switch between installed PHP versions, configure local sites and check for updates from one interface.
 
@@ -19,6 +19,23 @@ ZAMPP is an independent Windows local development distribution combining Apache,
 - Native Win64 Control Panel 5.0.2 and independent Upgrade Engine 1.0.2.
 - Multi-PHP management, database management, virtual hosts, local SSL management, diagnostics and activity logs.
 - GitHub release discovery, PHP add-on discovery and component update infrastructure.
+- Independent distribution of Control Panel and Upgrade Engine packages through the official component updates repository.
+
+### Independent component packages
+
+ZAMPP 5.0.2 introduces an independent component distribution architecture, allowing the Control Panel and Upgrade Engine to be maintained separately from the complete ZAMPP distribution.
+
+| Component | Version | Availability |
+|---|---|---|
+| ZAMPP Control Panel | 5.0.2 (Win64) | [View release](https://github.com/zampp-project/component-updates/releases/tag/control-panel) |
+| ZAMPP Upgrade Engine | 1.0.2 (Win64) | [View release](https://github.com/zampp-project/component-updates/releases/tag/upgrade-engine) |
+
+The official component updates repository provides dedicated release categories for Apache, MariaDB, OpenSSL, phpMyAdmin, Perl, Tomcat, Sendmail, FileZilla, Webalizer, WebDAV, the ZAMPP Control Panel and the ZAMPP Upgrade Engine.
+
+**[Browse component releases](https://github.com/zampp-project/component-updates/releases)** · [Component catalog](https://zampp.org/component-updates.php) · [PHP Add-ons](https://github.com/zampp-project/php-addons) · [Update Manager documentation](https://zampp.org/update-manager.php)
+
+> [!NOTE]
+> Published component packages do not automatically become installable updates. Authenticated targeted updates require compatible signed offers. The availability of a component release category does not indicate that an update package is currently available.
 
 ## Install ZAMPP
 
@@ -69,38 +86,77 @@ Keep multiple PHP versions in one installation and switch the active version fro
 
 The Control Panel manages the active `php\` junction. Do not replace it manually. Use legacy PHP only for isolated compatibility testing and review extension and runtime requirements before switching.
 
+Learn more on the official [PHP Add-ons page](https://zampp.org/php-addons.php).
+
 ## Update Manager
 
 ![ZAMPP 5.0.2 Update Manager showing the installed and GitHub versions match](docs/images/zampp-update-manager-5.0.2.webp)
 
-The Update Manager checks GitHub over HTTPS and displays distribution releases, PHP add-ons and component information. Failed checks disable unverified downloads. Authenticated targeted updates require compatible signed offers; no historical in-place upgrade is offered for 5.0.2.
+The integrated Update Manager checks GitHub over HTTPS and provides four areas of update management:
+
+| Area | Purpose |
+|---|---|
+| ZAMPP Updates | Discover complete distribution releases and compare installed versions. |
+| PHP Add-ons | Discover additional PHP versions for your installation. |
+| Components | Discover registered components and installed versions where supported. |
+| Settings | Review update-related Control Panel settings. |
+
+Failed checks disable unverified downloads. Authenticated targeted updates require compatible signed offers; no historical in-place upgrade is offered for 5.0.2.
+
+The independent Upgrade Engine is designed to validate compatible update packages, retain backups, support rollback and recover interrupted update transactions.
 
 Independent component packages are available in the [component updates repository](https://github.com/zampp-project/component-updates). Their publication does not itself activate automatic updates.
+
+**[Update Manager documentation](https://zampp.org/update-manager.php)** · [Component Updates](https://zampp.org/component-updates.php)
 
 ## Migrating from earlier releases
 
 > [!IMPORTANT]
 > ZAMPP 5.0.2 supersedes 5.0.1. Do not extract over an existing installation. Historical in-place upgrades are not offered for this release.
 
-Back up websites, export databases and save custom configuration, virtual hosts, certificates and extensions. Stop the old services to avoid port conflicts. Install 5.0.2 separately, verify the local dashboard and phpMyAdmin, then migrate projects and import database exports. Review custom settings individually rather than copying old configuration or MariaDB data directories wholesale. Retain your backup until your projects are verified.
+Back up websites, export databases and save custom configuration, virtual hosts, certificates and extensions. Stop the old services to avoid port conflicts.
+
+Install 5.0.2 separately, verify the local dashboard and phpMyAdmin, then migrate projects and import database exports. Review custom settings individually rather than copying old configuration or MariaDB data directories wholesale.
+
+Retain your backup until your projects are verified.
 
 ## MariaDB shutdown and local security
 
-The Control Panel requests a graceful standalone MariaDB shutdown. If it fails, review the Activity Log, MariaDB log and shutdown credentials before retrying. If you change the root password, configure a dedicated local shutdown account with the `SHUTDOWN` privilege using `mysql\bin\mysql_shutdown.cnf.example` as a template for `mysql_shutdown.cnf`. Restrict access to the credential file and test Stop from the Control Panel. Keep phpMyAdmin control credentials separate.
+The Control Panel requests a graceful standalone MariaDB shutdown. If it fails, review the Activity Log, MariaDB log and shutdown credentials before retrying.
+
+If you change the root password, configure a dedicated local shutdown account with the `SHUTDOWN` privilege using `mysql\bin\mysql_shutdown.cnf.example` as a template for `mysql_shutdown.cnf`. Restrict access to the credential file and test Stop from the Control Panel. Keep phpMyAdmin control credentials separate.
 
 ZAMPP is intended for local development, not unrestricted public hosting. Keep services private and protect database credentials, private keys and local secrets. Locally generated HTTPS certificates may require separate trust configuration.
+
+## Official ZAMPP repositories
+
+The ZAMPP project maintains three dedicated GitHub repositories.
+
+| Repository | Purpose |
+|---|---|
+| [ZAMPP Distribution](https://github.com/zampp-project/xampp4) | Complete Windows distributions, release notes and checksums. |
+| [PHP Add-ons](https://github.com/zampp-project/php-addons) | Additional PHP versions for multi-PHP installations. |
+| [Component Updates](https://github.com/zampp-project/component-updates) | Independent component packages and authenticated update manifests. |
 
 ## Project resources
 
 | Resource | Link |
 |---|---|
 | Official website | [zampp.org](https://zampp.org/) |
+| Downloads | [Download ZAMPP](https://zampp.org/downloads.php) |
 | Distribution releases | [ZAMPP releases](https://github.com/zampp-project/xampp4/releases) |
-| PHP packages | [PHP add-ons](https://github.com/zampp-project/php-addons) |
-| Component packages | [Component updates](https://github.com/zampp-project/component-updates) |
+| PHP packages | [PHP Add-ons](https://zampp.org/php-addons.php) |
+| Component catalog | [Component Updates](https://zampp.org/component-updates.php) |
+| Component releases | [GitHub component releases](https://github.com/zampp-project/component-updates/releases) |
+| Update Manager | [Update Manager documentation](https://zampp.org/update-manager.php) |
 | Community | [GitHub Discussions](https://github.com/zampp-project/xampp4/discussions) |
 | Bug reports | [GitHub Issues](https://github.com/zampp-project/xampp4/issues) |
+| Project organization | [ZAMPP Project](https://github.com/zampp-project) |
 
-ZAMPP is an independent project based on an earlier XAMPP distribution. It is not an official XAMPP release and is not affiliated with, endorsed by, sponsored by or maintained by Apache Friends. See the [Publication Statement](https://zampp.org/publication_statement.php) and [Legal Notice](https://zampp.org/legal.php).
+## Project independence and licensing
+
+ZAMPP is an independent project based on an earlier XAMPP distribution. It is not an official XAMPP release and is not affiliated with, endorsed by, sponsored by or maintained by Apache Friends.
+
+See the [Publication Statement](https://zampp.org/publication_statement.php) and [Legal Notice](https://zampp.org/legal.php).
 
 ZAMPP is released under GPL-3.0. Bundled third-party components retain their respective licenses and ownership.
