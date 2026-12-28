@@ -180,3 +180,16 @@ ZAMPP.org is the authoritative public policy source:
 - [Machine-readable ZAIPP policy](https://zampp.org/.well-known/zampp-ai-policy.json)
 
 This documentation notice does not alter existing licenses, third-party rights, previously released packages or their integrity information. It does not imply that historical packages contain ZAIPP notices.
+
+
+<!-- ZAMPP-TRADEMARK-CLAIMS:BEGIN -->
+## ZAMPP trademark and project identity
+
+ZAMPP™, ZAMPP.ORG™, ZAMPP-PROJECT™ and ZAMPP PROJECT™ are trademarks claimed by the ZAMPP Project.
+
+These claims are subject to actual use and applicable law and do not imply federal trademark registration. Lawful third-party use, applicable licenses and third-party trademark rights remain unaffected.
+
+- [Legal & Official Project Notice](https://zampp.org/legal.php)
+- [ZAIPP 1.0](https://zampp.org/zaipp.php)
+- [Machine-readable policy](https://zampp.org/.well-known/zampp-ai-policy.json)
+<!-- ZAMPP-TRADEMARK-CLAIMS:END -->
